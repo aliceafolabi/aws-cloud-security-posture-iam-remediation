@@ -41,6 +41,7 @@ Many organisations accumulate cloud risk without noticing: over-permissioned ide
 | Prowler and Checkov assessments | Planned |
 | Remediation, validation and re-assessment | Planned |
 | Final report | Planned |
+| Ubuntu toolset (AWS CLI, Terraform, Checkov, Prowler) | Installed. Not yet used against the account |
 
 ## - No CloudTrail trail was listed in the console on 26 Nov 2026 (region viewed: N. Virginia). Event history was available, which covers 90 days of management events only.
 
