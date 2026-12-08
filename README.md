@@ -43,17 +43,17 @@ Many organisations accumulate cloud risk without noticing: over-permissioned ide
 | Final report | Planned |
 | Ubuntu toolset (AWS CLI, Terraform, Checkov, Prowler) | Installed. Not yet used against the account |
 
-## - No CloudTrail trail was listed in the console on 26 Nov 2026 (region viewed: N. Virginia). Event history was available, which covers 90 days of management events only.
+## Starting-state findings
 
 These were observed in the account before any changes:
 
-- All four account-level S3 Block Public Access settings were off.
+- - At initial assessment (12 Nov 2026), all four account-level S3 Block Public Access settings were off. When the bucket list was viewed on 24 Nov 2026 as the read-only IAM user, no S3 buckets were listed, so actual bucket exposure could not be established. Further validation is planned during controlled S3 provisioning and remediation.
 - Root was the only identity in daily use. CloudTrail event history showed activity by the root user.
-- An existing budget had two alert recipients, both unverified. One address contained a domain typo.
+- - No CloudTrail trail was listed in the console on 26 Nov 2026 (region viewed: N. Virginia). Event history was available, which covers 90 days of management events only..
 
 ## Decisions
 
-- An IAM Identity Center setup was reviewed and not enabled in this account, because the setup flow would have created an AWS Organization with this account as its management account. See the decision record (See the [decision record](docs/decisions/001-everyday-identity.md).).
+- An IAM Identity Center setup was reviewed and not enabled in this account, because the setup flow would have created an AWS Organization with this account as its management account.- An IAM Identity Center setup was reviewed and not enabled in this account, because the setup flow would have created an AWS Organization with this account as its management account. See the [decision record](docs/decisions/001-everyday-identity.md).
 
 
 ## Documentation
