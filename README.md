@@ -63,6 +63,8 @@ These were observed in the account before any changes:
 - [Architecture](docs/architecture.md)
 - [Decision records](docs/decisions/)
 - [Evidence index](evidence/README.md)
+- [Cost and cleanup plan](docs/cost-and-cleanup.md)
+- [Limitations](docs/limitations.md)
 
 ## Limitations so far
 
