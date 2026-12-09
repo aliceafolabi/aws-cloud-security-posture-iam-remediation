@@ -25,8 +25,10 @@ The console setup flow offered "Enable IAM Identity Center with AWS Organization
 - It would create an AWS Organization and make this account its management account. AWS recommends not keeping resources in a management account, which conflicts with running the lab here.
 - The default setup was a multi-Region instance using a customer managed KMS key and a replica Region. The cost of this was not verified.
 - Some settings, including the primary Region, were stated as not changeable later.
-- Multi-account AWS Organizations was out of scope for this project.
-
+-- Multi-account AWS Organizations was out of scope for this project.
+- The account is on the AWS Free plan with unused credits. AWS's Free Tier terms say that enrolling such an account in AWS Organizations upgrades it to a Paid plan, after which the Free Tier credits can no longer be used. This was not tested, because the setup was not enabled.
+- ReadOnlyAccess can still read stored data. This is acceptable only because the lab holds no real data.
+The environment becomes multi-account or a project needs workforce single sign-on.
 An account instance was also offered. It was not evaluated in depth, so no claim is made about its suitability.
 
 ## Decision
