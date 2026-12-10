@@ -32,16 +32,22 @@ Many organisations accumulate cloud risk without noticing: over-permissioned ide
 
 | Area | Status |
 |---|---|
-| Starting-state review of the account | Done (findings below) |
-| Non-root IAM user with MFA, no access keys, read-only permissions | Tested: listing S3 buckets was allowed, creating a bucket was denied |
-| Billing budget alerts | Configured, recipient verified. Alert delivery is not tested |
-| Repository protections (.gitignore) | Tested for the `*.pem` pattern only |
-| Done (threat model and architecture diagram published). Controls in the diagram marked planned are not built yet| In Progress |
-| Terraform lab environment | Planned |
-| Prowler and Checkov assessments | Planned |
+| Starting-state review of the account | Done. See findings F-02 to F-06 in the register |
+| Non-root IAM user with MFA, no access keys, read-only permissions | Tested: listing S3 buckets was allowed and creating a bucket was denied |
+| Billing budget alerts | Configured, recipient verified. Alert delivery not tested |
+| Repository protections (`.gitignore`) | `*.pem` rule tested. Other patterns configured only |
+| Business case, threat model, architecture diagram | Done. The diagram is Mermaid and will be redrawn in draw.io at the end |
+| Decision records | ADR-001 accepted. ADR-002 (build role) proposed, not yet tested |
+| Cost and cleanup plan, limitations | Draft |
+| Ubuntu toolset (AWS CLI, Terraform, Checkov, Prowler) | Installed. Checkov has been run on the code. The AWS CLI and Prowler have not been used against the account |
+| Terraform scaffold with pinned provider | Done. Nothing deployed |
+| Baseline static scan (Checkov) | Done: 11 checks passed, 4 failed (finding F-01) |
+| Findings register | Drafted (F-01 to F-06). Ratings under review |
+| Build role from ADR-002 | Planned |
+| Terraform lab deployment | Planned |
+| Prowler assessment of the live account | Planned |
 | Remediation, validation and re-assessment | Planned |
 | Final report | Planned |
-| Ubuntu toolset (AWS CLI, Terraform, Checkov, Prowler) | Installed. Not yet used against the account |
 
 ## Starting-state findings
 
@@ -63,12 +69,14 @@ These were observed in the account before any changes:
 - [Architecture](docs/architecture.md)
 - [Decision records](docs/decisions/)
 - [Evidence index](evidence/README.md)
+- [Findings and remediation](docs/findings-and-remediation.md)
+- [Terraform code](terraform/)
 - [Cost and cleanup plan](docs/cost-and-cleanup.md)
 - [Limitations](docs/limitations.md)
 
 ## Limitations so far
 
-- Evidence screenshots are being prepared and will be added after being checked for account identifiers.
+- - See the full list in [Limitations](docs/limitations.md).
 - The single non-root user is read-only. A scoped identity for building the lab has not been designed yet.
 - Nothing in this repository should be treated as production-ready.
 
