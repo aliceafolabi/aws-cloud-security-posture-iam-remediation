@@ -38,3 +38,8 @@ Screenshots are redacted before being added: account IDs, email addresses, crede
 |---|---|---|
 | `screenshots/phase6/ubuntu-tooling-versions.png` | Ubuntu 26.04 on WSL with Git, Python 3.14 (system), uv, AWS CLI 2.43.0, Terraform 1.17.1, Checkov 3.4.14 and Prowler 5.54.0 installed. | That any tool has been run against the account. The AWS CLI is not configured and no sign-in has been done. |
 
+## Phase 7: Baseline static scan (captured 10 Dec 2026)
+
+| File | What it shows | What it does not show |
+|---|---|---|
+| `scan-results/checkov-baseline-iam.txt` | Checkov 3.4.14 output for the Terraform code: 11 checks passed and 4 failed. All four failures concern the over-broad IAM policy `lab-overbroad-s3-policy`. | Anything about the live account. Only code was scanned, and nothing is deployed. |

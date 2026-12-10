@@ -1,0 +1,115 @@
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.14 
+
+terraform scan results:
+
+Passed checks: 11, Failed checks: 4, Skipped checks: 0
+
+Check: CKV_AWS_61: "Ensure AWS IAM policy does not allow assume role permission across all services"
+	PASSED for resource: aws_iam_role.lab_overbroad
+	File: /iam.tf:6-17
+Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
+	PASSED for resource: aws_iam_role.lab_overbroad
+	File: /iam.tf:6-17
+Check: CKV_AWS_393: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role"
+	PASSED for resource: aws_iam_role.lab_overbroad
+	File: /iam.tf:6-17
+Check: CKV_AWS_60: "Ensure IAM role allows only specific services or principals to assume it"
+	PASSED for resource: aws_iam_role.lab_overbroad
+	File: /iam.tf:6-17
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	PASSED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+Check: CKV_AWS_287: "Ensure IAM policies does not allow credentials exposure"
+	PASSED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	PASSED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /providers.tf:1-10
+Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
+	PASSED for resource: aws_iam_role.lab_overbroad
+	File: /iam.tf:6-17
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	PASSED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+Check: CKV_AWS_288: "Ensure IAM policies does not allow data exfiltration"
+	FAILED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+
+		19 | resource "aws_iam_role_policy" "lab_overbroad" {
+		20 |   name = "lab-overbroad-s3-policy"
+		21 |   role = aws_iam_role.lab_overbroad.id
+		22 | 
+		23 |   policy = jsonencode({
+		24 |     Version = "2012-10-17"
+		25 |     Statement = [{
+		26 |       Effect   = "Allow"
+		27 |       Action   = "s3:*"
+		28 |       Resource = "*"
+		29 |     }]
+		30 |   })
+		31 | }
+Check: CKV_AWS_355: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	FAILED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+
+		19 | resource "aws_iam_role_policy" "lab_overbroad" {
+		20 |   name = "lab-overbroad-s3-policy"
+		21 |   role = aws_iam_role.lab_overbroad.id
+		22 | 
+		23 |   policy = jsonencode({
+		24 |     Version = "2012-10-17"
+		25 |     Statement = [{
+		26 |       Effect   = "Allow"
+		27 |       Action   = "s3:*"
+		28 |       Resource = "*"
+		29 |     }]
+		30 |   })
+		31 | }
+Check: CKV_AWS_289: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	FAILED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+
+		19 | resource "aws_iam_role_policy" "lab_overbroad" {
+		20 |   name = "lab-overbroad-s3-policy"
+		21 |   role = aws_iam_role.lab_overbroad.id
+		22 | 
+		23 |   policy = jsonencode({
+		24 |     Version = "2012-10-17"
+		25 |     Statement = [{
+		26 |       Effect   = "Allow"
+		27 |       Action   = "s3:*"
+		28 |       Resource = "*"
+		29 |     }]
+		30 |   })
+		31 | }
+Check: CKV_AWS_290: "Ensure IAM policies does not allow write access without constraints"
+	FAILED for resource: aws_iam_role_policy.lab_overbroad
+	File: /iam.tf:19-31
+
+		19 | resource "aws_iam_role_policy" "lab_overbroad" {
+		20 |   name = "lab-overbroad-s3-policy"
+		21 |   role = aws_iam_role.lab_overbroad.id
+		22 | 
+		23 |   policy = jsonencode({
+		24 |     Version = "2012-10-17"
+		25 |     Statement = [{
+		26 |       Effect   = "Allow"
+		27 |       Action   = "s3:*"
+		28 |       Resource = "*"
+		29 |     }]
+		30 |   })
+		31 | }
+
